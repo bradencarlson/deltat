@@ -12,6 +12,11 @@ html, body {
   width: 100%;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+}
+
 /**************************************************
  * Header
  **************************************************/
@@ -39,7 +44,18 @@ html, body {
 
 .content {
   color: var(--fg);
+  padding-top: 30px;
   width: 100%;
   height: 90%;
   text-align: center;
+}
+
+
+/**************************************************
+ * Timer Page
+ **************************************************/
+
+.timer-page {
+  width: 100%;
+  height: 100%;
 }
