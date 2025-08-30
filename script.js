@@ -1,10 +1,37 @@
 let element; 
 let startTime; 
 let animationId;
+let totalSeconds;
+let totalHours;
+let totalMinutes;
 let totalTime;
 
 function startTimer() {
   element = document.querySelector("div[id=current-time]")
+  hours_element = document.querySelector("input[id=hours]")
+  minutes_element = document.querySelector("input[id=minutes]")
+  if (hours_element.value == "") {
+    totalHours = 0;
+  } else {
+    totalHours = parseInt(hours_element.value)
+  }
+
+  if ( minutes_element.value == "" ) {
+    totalMinutes = 10;
+  } else {
+    totalMinutes = parseInt(minutes_element.value);
+  }
+
+  console.log(totalMinutes);
+  console.log(totalHours);
+
+  totalSeconds = 60*60*totalHours;
+
+  totalSeconds += minutes_element.value*60;
+
+  totalTime = totalSeconds*1000;
+  console.log(totalTime)
+
   startTime = performance.now()
   updateTimer()
 }
@@ -17,17 +44,20 @@ function updateTimer() {
 
   const elapsed = performance.now() - startTime;
 
-  const minutes = Math.floor( elapsed / 60000 );
-  const seconds = Math.floor( (elapsed % 60000) / 1000 );
-  const miliseconds = Math.floor( elapsed % 1000 );
+  const difference = totalTime - elapsed;
 
+  const hours_left = Math.floor( difference / (1000*60*60) );
+  const minutes_left = Math.floor( (difference % (1000*60*60)) / (1000*60) );
+  const seconds_left = Math.floor( (difference % (1000*60)) / 1000 );
+  const miliseconds_left = Math.floor( difference % 1000);
 
-  element.textContent = `${pad(9-minutes,2)}:${pad(59 - seconds,2)}:${pad(999 - miliseconds,3)}`;
+  element.textContent = `${pad(hours_left, 2)}:${pad(minutes_left,2)}:${pad(seconds_left,2)}.${pad(miliseconds_left,3)}`;
 
   animationId = requestAnimationFrame(updateTimer);
 
-  if ( elapsed >= (10*60)*1000) {
+  if ( elapsed >= totalTime ) {
     stopTimer()
+    element.textContent = "00:00:00.000"
   }
 }
 
