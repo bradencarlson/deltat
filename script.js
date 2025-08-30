@@ -1,16 +1,41 @@
- 
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms))
+let element; 
+let startTime; 
+let animationId;
+let totalTime;
+
+function startTimer() {
+  element = document.querySelector("div[id=current-time]")
+  startTime = performance.now()
+  updateTimer()
 }
-async function countDown(n) {
-  let count_output = document.querySelector("div[id=current-time]")
-  console.log(`Waiting ${n} seconds...`)
-  for(let i=n; i>0 ; i--) {
-    count_output.innerHTML = i
-    await sleep(1000)
+
+function stopTimer() {
+  cancelAnimationFrame(animationId);
+}
+
+function updateTimer() {
+
+  const elapsed = performance.now() - startTime;
+
+  const minutes = Math.floor( elapsed / 60000 );
+  const seconds = Math.floor( (elapsed % 60000) / 1000 );
+  const miliseconds = Math.floor( elapsed % 1000 );
+
+
+  element.textContent = `${pad(9-minutes,2)}:${pad(59 - seconds,2)}:${pad(999 - miliseconds,3)}`;
+
+  animationId = requestAnimationFrame(updateTimer);
+
+  if ( elapsed >= (10*60)*1000) {
+    stopTimer()
   }
-  console.log("done")
 }
+
+function pad(num, len) {
+  padded = "000" + num;
+  return padded.substring(padded.length - len)
+}
+
 
 /**************************************************
  * Loading Pages
@@ -44,8 +69,8 @@ function addEventListeners() {
   for (let i=0; i< buttons.length; i++) {
     switch(buttons[i].id) {
       case "count":
-        buttons[i].addEventListener("click", (event) => {countDown(600)})
-        console.log("event added")
+        buttons[i].addEventListener("click", startTimer);
+        console.log("event added");
         break;
       default:
         break;
