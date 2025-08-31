@@ -2,38 +2,34 @@ let element;
 let startTime; 
 let animationId;
 let totalSeconds;
-let totalHours;
-let totalMinutes;
 let totalTime;
 
+/**************************************************
+ * Timer Logic
+ **************************************************/
+
 function startTimer() {
-  element = document.querySelector("div[id=current-time]")
-  hours_element = document.querySelector("input[id=hours]")
-  minutes_element = document.querySelector("input[id=minutes]")
-  if (hours_element.value == "") {
-    totalHours = 0;
-  } else {
-    totalHours = parseInt(hours_element.value)
+  element = document.querySelector("div[id=current-time]");
+  const time_input = document.querySelector("input[id=input]");
+
+  if (time_input.value == "") {
+    return;
   }
 
-  if ( minutes_element.value == "" ) {
-    totalMinutes = 10;
-  } else {
-    totalMinutes = parseInt(minutes_element.value);
+  const values = time_input.value.split(":")
+  if ( values.length == 3 ) {
+    totalSeconds = 3600*parseInt(values[0]) + 60*parseInt(values[1]) + parseInt(values[2]);
+  } else if (values.length == 2 ) {
+    totalSeconds = 60*parseInt(values[0]) + parseInt(values[1]);
+  } else if ( values.length == 1 ) {
+    totalSeconds = parseInt(values[0]);
   }
-
-  console.log(totalMinutes);
-  console.log(totalHours);
-
-  totalSeconds = 60*60*totalHours;
-
-  totalSeconds += minutes_element.value*60;
 
   totalTime = totalSeconds*1000;
-  console.log(totalTime)
 
   startTime = performance.now()
   updateTimer()
+
 }
 
 function stopTimer() {
@@ -100,7 +96,6 @@ function addEventListeners() {
     switch(buttons[i].id) {
       case "count":
         buttons[i].addEventListener("click", startTimer);
-        console.log("event added");
         break;
       default:
         break;

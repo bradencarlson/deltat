@@ -69,6 +69,17 @@ body {
   text-align: center;
 }
 
+.time-input {
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  color: var(--fg);
+}
+
+.time-input:invalid {
+  color: red;
+}
+
 .start-button {
   
 }
+
