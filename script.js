@@ -13,16 +13,17 @@ function startTimer() {
   const time_input = document.querySelector("input[id=input]");
 
   if (time_input.value == "") {
-    return;
-  }
+    totalSeconds = 10*60;
+  } else {
 
-  const values = time_input.value.split(":")
-  if ( values.length == 3 ) {
-    totalSeconds = 3600*parseInt(values[0]) + 60*parseInt(values[1]) + parseInt(values[2]);
-  } else if (values.length == 2 ) {
-    totalSeconds = 60*parseInt(values[0]) + parseInt(values[1]);
-  } else if ( values.length == 1 ) {
-    totalSeconds = parseInt(values[0]);
+    const values = time_input.value.split(":")
+    if ( values.length == 3 ) {
+      totalSeconds = 3600*parseInt(values[0]) + 60*parseInt(values[1]) + parseInt(values[2]);
+    } else if (values.length == 2 ) {
+      totalSeconds = 60*parseInt(values[0]) + parseInt(values[1]);
+    } else if ( values.length == 1 ) {
+      totalSeconds = parseInt(values[0]);
+    }
   }
 
   totalTime = totalSeconds*1000;
