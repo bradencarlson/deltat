@@ -2,6 +2,7 @@
   --bg: #32323b;
   --fg: #fff;
   --shadow: #939393;
+  --error: #ff0000;
 }
 
 html, body {
@@ -89,7 +90,7 @@ body {
 }
 
 .time-input:invalid {
-  color: red;
+  box-shadow: 0px 0px 20px var(--error);
 }
 
 .start-button {
@@ -98,6 +99,7 @@ body {
   border-radius: 10px;
   background-color: var(--bg);
   color: var(--fg);
+  box-shadow: 0px 0px 18px 0px var(--fg);
 }
 
 .reset-button {
@@ -106,4 +108,5 @@ body {
   border-radius: 10px;
   background-color: var(--bg);
   color: var(--fg);
+  box-shadow: 0px 0px 8px var(--fg);
 }
