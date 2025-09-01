@@ -58,6 +58,9 @@ body {
 .timer-page {
   width: 100%;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 .current-time {
@@ -69,10 +72,20 @@ body {
   text-align: center;
 }
 
+.start-controls {
+
+}
+
+.reset-controls {
+  display: none;
+}
+
 .time-input {
   background: var(--bg);
   border: 1px solid var(--fg);
+  border-radius: 10px;
   color: var(--fg);
+  padding: 5px 10px 5px 10px;
 }
 
 .time-input:invalid {
@@ -80,6 +93,17 @@ body {
 }
 
 .start-button {
-  
+  padding: 5px 10px 5px 10px;
+  border: 1px solid var(--fg);
+  border-radius: 10px;
+  background-color: var(--bg);
+  color: var(--fg);
 }
 
+.reset-button {
+  padding: 5px 10px 5px 10px;
+  border: 1px solid var(--fg);
+  border-radius: 10px;
+  background-color: var(--bg);
+  color: var(--fg);
+}

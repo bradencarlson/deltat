@@ -28,6 +28,9 @@ function startTimer() {
 
   totalTime = totalSeconds*1000;
 
+  hideStartControls()
+  showResetControls()
+
   startTime = performance.now()
   updateTimer()
 
@@ -35,6 +38,8 @@ function startTimer() {
 
 function stopTimer() {
   cancelAnimationFrame(animationId);
+  hideResetControls()
+  showStartControls()
 }
 
 function updateTimer() {
@@ -61,6 +66,53 @@ function updateTimer() {
 function pad(num, len) {
   padded = "000" + num;
   return padded.substring(padded.length - len)
+}
+
+function resetTimer() {
+  stopTimer()
+  element.textContent = "00:10:00.000"
+}
+
+/**************************************************
+ * Rendering Screen
+ **************************************************/
+
+function hideStartControls() {
+  const start_controls = document.querySelector("div[id=start-controls]");
+  try {
+    start_controls.style.display = "none";
+  } catch {
+    console.log("No start controls found.")
+  }
+}
+
+function showStartControls() {
+  const start_controls = document.querySelector("div[id=start-controls]");
+  try {
+    start_controls.style.display = "";
+  } catch {
+    console.log("No start controls found.")
+  }
+
+}
+
+function hideResetControls() {
+  const reset_controls = document.querySelector("div[id=reset-controls]");
+  try {
+    reset_controls.style.display = "none";
+  } catch {
+    console.log("No reset controls found.")
+  }
+}
+
+function showResetControls() {
+  const reset_controls = document.querySelector("div[id=reset-controls]");
+  try {
+    reset_controls.style.display = "block";
+  } catch {
+    console.log("No reset controls found.")
+  }
+
 }
 
 
@@ -98,6 +150,8 @@ function addEventListeners() {
       case "count":
         buttons[i].addEventListener("click", startTimer);
         break;
+      case "reset":
+        buttons[i].addEventListener("click", resetTimer);
       default:
         break;
     }
